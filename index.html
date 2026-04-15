@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEI in the Modern Workplace — LMS</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #1a3a2a;
+  --accent: #4a9e6e;
+  --accent-light: #e8f5ee;
+  --accent-mid: #2e7d52;
+  --gold: #c9962a;
+  --gold-light: #fdf6e3;
+  --white: #ffffff;
+  --gray-50: #f8f9fa;
+  --gray-100: #eef0f3;
+  --gray-200: #d8dce5;
+  --gray-400: #8c95a6;
+  --gray-600: #5a6478;
+  --gray-800: #2d3748;
+  --danger: #c0392b;
+  --danger-light: #fdecea;
+  --blue: #1d5fa6;
+  --blue-light: #e5eef9;
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'DM Sans', sans-serif;
+  --radius: 8px;
+  --radius-lg: 14px;
+  --shadow: 0 4px 20px rgba(26,58,42,0.08);
+  --shadow-sm: 0 2px 8px rgba(26,58,42,0.06);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); background: var(--gray-50); color: var(--gray-800); min-height: 100vh; }
+
+/* ===== TOPBAR ===== */
+.topbar {
+  background: var(--primary);
+  height: 56px;
+  display: flex;
+  align-items: center;
+  padding: 0 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.logo-icon {
+  width: 34px;
+  height: 34px;
+  background: var(--accent);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--serif);
+  font-size: 16px;
+  color: white;
+  font-weight: 700;
+}
+.logo-text {
+  font-family: var(--serif);
+  font-size: 17px;
+  color: white;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+.topbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 2rem;
+}
+.topbar-nav button {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.65);
+  font-size: 13.5px;
+  font-family: var(--sans);
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.topbar-nav button:hover, .topbar-nav button.active {
+  color: white;
+  background: rgba(255,255,255,0.1);
+}
+.topbar-spacer { flex: 1; }
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+}
+.user-name { font-size: 13px; color: rgba(255,255,255,0.8); }
+
+/* ===== PAGES ===== */
+.page { display: none; animation: fadeIn 0.3s ease; }
+.page.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ===== HOME PAGE ===== */
+.hero {
+  background: var(--primary);
+  padding: 4rem 2rem 3rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 70% 50%, rgba(74,158,110,0.2) 0%, transparent 60%),
+              radial-gradient(ellipse at 10% 80%, rgba(201,150,42,0.1) 0%, transparent 40%);
+}
+.hero-inner { max-width: 900px; margin: 0 auto; position: relative; }
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(74,158,110,0.25);
+  color: #7dd4a8;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.hero-title {
+  font-family: var(--serif);
+  font-size: 36px;
+  color: white;
+  line-height: 1.25;
+  margin-bottom: 0.75rem;
+  max-width: 600px;
+}
+.hero-sub {
+  font-size: 15px;
+  color: rgba(255,255,255,0.55);
+  margin-bottom: 2rem;
+  max-width: 500px;
+  line-height: 1.6;
+}
+.hero-stats {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.hero-stat { text-align: left; }
+.hero-stat-num { font-size: 28px; font-weight: 600; color: var(--accent); font-family: var(--serif); }
+.hero-stat-label { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+.welcome-section { max-width: 900px; margin: 0 auto; padding: 2rem; }
+.welcome-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 1.5rem; }
+
+.info-card {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+.info-card-title {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gray-400);
+  margin-bottom: 10px;
+}
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--gray-100);
+  font-size: 13.5px;
+}
+.info-row:last-child { border-bottom: none; }
+.info-label { color: var(--gray-600); }
+.info-value { font-weight: 500; color: var(--gray-800); }
+
+.announce-card {
+  background: var(--gold-light);
+  border: 1px solid #e8d5a0;
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  display: flex;
+  gap: 12px;
+  margin-bottom: 1.5rem;
+}
+.announce-icon { font-size: 20px; flex-shrink: 0; }
+.announce-title { font-size: 13px; font-weight: 600; color: var(--gold); margin-bottom: 4px; }
+.announce-text { font-size: 13.5px; color: var(--gray-600); line-height: 1.6; }
+
+.module-card {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.module-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+.module-card-header {
+  background: var(--primary);
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.module-num {
+  width: 32px;
+  height: 32px;
+  background: var(--accent);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+}
+.module-card-title { font-size: 15px; font-weight: 500; color: white; flex: 1; }
+.module-card-badge {
+  font-size: 11px;
+  background: rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.8);
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+.module-card-body { padding: 1.1rem 1.25rem; }
+.module-card-desc { font-size: 13.5px; color: var(--gray-600); line-height: 1.6; margin-bottom: 12px; }
+.activity-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.pill {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+.pill-green { background: var(--accent-light); color: var(--accent-mid); }
+.pill-gold { background: var(--gold-light); color: var(--gold); }
+.pill-blue { background: var(--blue-light); color: var(--blue); }
+.pill-gray { background: var(--gray-100); color: var(--gray-600); }
+
+/* ===== MODULE PAGE ===== */
+.module-page { max-width: 900px; margin: 0 auto; padding: 2rem; }
+.page-header {
+  margin-bottom: 1.5rem;
+}
+.page-header-tag {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.page-header-title {
+  font-family: var(--serif);
+  font-size: 28px;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+.page-header-meta { font-size: 13px; color: var(--gray-400); }
+
+.content-card {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 1.25rem;
+}
+.content-card-header {
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid var(--gray-100);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.content-card-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+.icon-bg-green { background: var(--accent-light); }
+.icon-bg-blue { background: var(--blue-light); }
+.icon-bg-gold { background: var(--gold-light); }
+.icon-bg-purple { background: #f3e8ff; }
+.content-card-title { font-size: 15px; font-weight: 500; color: var(--primary); flex: 1; }
+.content-card-meta { font-size: 12px; color: var(--gray-400); }
+.content-card-body { padding: 1.25rem; }
+.content-text { font-size: 14px; color: var(--gray-600); line-height: 1.7; margin-bottom: 1rem; }
+.content-text:last-child { margin-bottom: 0; }
+
+.outcomes-list { list-style: none; }
+.outcomes-list li {
+  display: flex;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--gray-600);
+  padding: 6px 0;
+  border-bottom: 1px solid var(--gray-100);
+  line-height: 1.5;
+}
+.outcomes-list li:last-child { border-bottom: none; }
+.outcomes-list li::before {
+  content: '→';
+  color: var(--accent);
+  font-size: 13px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.reading-item {
+  display: flex;
+  gap: 12px;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--gray-100);
+  align-items: flex-start;
+}
+.reading-item:last-child { border-bottom: none; }
+.reading-type {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.reading-body { flex: 1; }
+.reading-title { font-size: 14px; font-weight: 500; color: var(--primary); margin-bottom: 2px; }
+.reading-author { font-size: 12px; color: var(--gray-400); margin-bottom: 6px; }
+.reading-links { display: flex; gap: 8px; flex-wrap: wrap; }
+.reading-link {
+  font-size: 12px;
+  color: var(--blue);
+  background: var(--blue-light);
+  padding: 3px 9px;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.reading-link:hover { background: #cddff5; }
+.optional-tag {
+  font-size: 11px;
+  background: var(--gray-100);
+  color: var(--gray-400);
+  padding: 2px 7px;
+  border-radius: 4px;
+  margin-left: 6px;
+}
+
+.activity-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid var(--gray-100);
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.activity-row:last-child { border-bottom: none; }
+.activity-row:hover { background: var(--gray-50); }
+.activity-row-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+.activity-row-content { flex: 1; }
+.activity-row-type { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gray-400); margin-bottom: 2px; }
+.activity-row-title { font-size: 14px; font-weight: 500; color: var(--primary); }
+.activity-row-desc { font-size: 12.5px; color: var(--gray-400); }
+.activity-row-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.pts-badge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+.pts-green { background: var(--accent-light); color: var(--accent-mid); }
+.pts-gold { background: var(--gold-light); color: var(--gold); }
+.pts-gray { background: var(--gray-100); color: var(--gray-400); }
+.status-badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: var(--gray-100);
+  color: var(--gray-400);
+}
+.status-done { background: var(--accent-light); color: var(--accent-mid); }
+
+/* ===== ASSIGNMENT PAGE ===== */
+.assign-page { max-width: 860px; margin: 0 auto; padding: 2rem; }
+.assign-hero {
+  background: var(--primary);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 2rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.assign-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 80% 50%, rgba(74,158,110,0.2) 0%, transparent 50%);
+}
+.assign-hero-inner { position: relative; display: flex; justify-content: space-between; align-items: flex-start; }
+.assign-hero-title { font-family: var(--serif); font-size: 24px; color: white; margin-bottom: 4px; }
+.assign-hero-meta { font-size: 13px; color: rgba(255,255,255,0.55); }
+.assign-pts { text-align: right; }
+.assign-pts-num { font-size: 40px; font-weight: 300; color: var(--accent); line-height: 1; font-family: var(--serif); }
+.assign-pts-label { font-size: 12px; color: rgba(255,255,255,0.5); }
+
+.scenario-block {
+  background: var(--gray-50);
+  border-left: 4px solid var(--primary);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.25rem;
+  font-family: var(--serif);
+  font-size: 14.5px;
+  color: var(--gray-600);
+  line-height: 1.75;
+  font-style: italic;
+}
+
+.question-item {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 1rem;
+  align-items: flex-start;
+}
+.q-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.q-text { font-size: 14px; color: var(--gray-600); line-height: 1.6; }
+
+.rubric-table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+.rubric-table th {
+  text-align: left;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--gray-400);
+  padding: 0.6rem 0.75rem;
+  background: var(--gray-50);
+  border-bottom: 1px solid var(--gray-200);
+}
+.rubric-table td {
+  padding: 0.65rem 0.75rem;
+  font-size: 13.5px;
+  color: var(--gray-600);
+  border-bottom: 1px solid var(--gray-100);
+}
+.rubric-table tr:last-child td { border-bottom: none; font-weight: 600; color: var(--primary); background: var(--accent-light); }
+.rubric-pts { font-weight: 600; color: var(--accent-mid); text-align: right; }
+
+.submit-area {
+  background: var(--gray-50);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  margin-top: 1.25rem;
+}
+.submit-label { font-size: 13px; font-weight: 500; color: var(--primary); margin-bottom: 8px; }
+textarea {
+  width: 100%;
+  min-height: 180px;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  font-size: 14px;
+  font-family: var(--sans);
+  color: var(--gray-800);
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.15s;
+  background: white;
+}
+textarea:focus { border-color: var(--accent); }
+.word-count { font-size: 12px; color: var(--gray-400); margin-top: 6px; margin-bottom: 12px; }
+.word-count span { color: var(--accent-mid); font-weight: 600; }
+.btn-submit {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  padding: 0.65rem 1.5rem;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--sans);
+  transition: background 0.15s, transform 0.1s;
+}
+.btn-submit:hover { background: var(--accent-mid); }
+.btn-submit:active { transform: scale(0.98); }
+.submit-success {
+  display: none;
+  background: var(--accent-light);
+  border: 1px solid #a8d5b5;
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  font-size: 13.5px;
+  color: var(--accent-mid);
+  margin-top: 10px;
+}
+
+/* ===== QUIZ PAGE ===== */
+.quiz-page { max-width: 760px; margin: 0 auto; padding: 2rem; }
+.quiz-hero {
+  background: var(--primary);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.quiz-hero-title { font-family: var(--serif); font-size: 22px; color: white; margin-bottom: 4px; }
+.quiz-hero-meta { font-size: 13px; color: rgba(255,255,255,0.55); }
+.quiz-pts-num { font-size: 36px; font-weight: 300; color: var(--accent); font-family: var(--serif); line-height: 1; }
+.quiz-pts-label { font-size: 12px; color: rgba(255,255,255,0.5); text-align: right; }
+
+.question-card {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+.question-card-header {
+  background: var(--gray-50);
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--gray-100);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.q-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); }
+.q-pts { font-size: 12px; color: var(--gray-400); }
+.question-card-body { padding: 1.1rem 1.25rem; }
+.q-question { font-size: 15px; font-weight: 500; color: var(--primary); margin-bottom: 1rem; line-height: 1.5; }
+.option-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius);
+  margin-bottom: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--gray-600);
+  transition: all 0.15s;
+  line-height: 1.45;
+}
+.option-label:hover { border-color: var(--accent); background: var(--accent-light); }
+.option-label input { margin-top: 2px; flex-shrink: 0; accent-color: var(--accent); }
+.option-label.correct { border-color: var(--accent-mid); background: var(--accent-light); color: var(--accent-mid); }
+.option-label.incorrect { border-color: var(--danger); background: var(--danger-light); color: var(--danger); }
+.feedback {
+  display: none;
+  font-size: 13px;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius);
+  margin-top: 8px;
+  line-height: 1.5;
+}
+.feedback.show { display: block; }
+.feedback-correct { background: var(--accent-light); color: var(--accent-mid); border: 1px solid #a8d5b5; }
+.feedback-incorrect { background: var(--danger-light); color: var(--danger); border: 1px solid #f5b5b5; }
+
+.quiz-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 1.25rem; }
+.btn-quiz-submit {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  padding: 0.7rem 2rem;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--sans);
+  transition: background 0.15s;
+}
+.btn-quiz-submit:hover { background: var(--accent-mid); }
+.btn-quiz-submit:disabled { background: var(--gray-400); cursor: not-allowed; }
+
+.score-card {
+  display: none;
+  background: var(--primary);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  text-align: center;
+  margin-top: 1.5rem;
+}
+.score-card.show { display: block; animation: fadeIn 0.4s ease; }
+.score-big { font-size: 64px; font-family: var(--serif); font-weight: 600; color: var(--accent); line-height: 1; }
+.score-label { font-size: 14px; color: rgba(255,255,255,0.6); margin-top: 6px; margin-bottom: 1rem; }
+.score-msg { font-size: 15px; color: white; }
+.btn-retake {
+  margin-top: 1rem;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: var(--radius);
+  padding: 0.6rem 1.25rem;
+  font-size: 13.5px;
+  cursor: pointer;
+  font-family: var(--sans);
+  transition: background 0.15s;
+}
+.btn-retake:hover { background: rgba(255,255,255,0.2); }
+
+/* ===== PROGRESS TRACKER ===== */
+.progress-bar-wrap {
+  background: var(--white);
+  border-bottom: 1px solid var(--gray-200);
+  padding: 0.75rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.progress-label { font-size: 12.5px; color: var(--gray-400); white-space: nowrap; }
+.progress-bar-bg { flex: 1; height: 6px; background: var(--gray-100); border-radius: 3px; overflow: hidden; max-width: 300px; }
+.progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), #7dd4a8); border-radius: 3px; transition: width 0.5s ease; }
+.progress-pct { font-size: 12.5px; font-weight: 600; color: var(--accent-mid); }
+.progress-steps { display: flex; gap: 1rem; margin-left: auto; }
+.step-dot {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--gray-400);
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gray-200);
+}
+.dot.done { background: var(--accent); }
+.dot.active { background: var(--gold); }
+
+/* ===== GRADES PAGE ===== */
+.grades-page { max-width: 760px; margin: 0 auto; padding: 2rem; }
+.grades-table { width: 100%; border-collapse: collapse; }
+.grades-table th {
+  text-align: left;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--gray-400);
+  padding: 0.6rem 1rem;
+  background: var(--gray-50);
+  border-bottom: 1px solid var(--gray-200);
+}
+.grades-table td {
+  padding: 0.85rem 1rem;
+  font-size: 14px;
+  color: var(--gray-600);
+  border-bottom: 1px solid var(--gray-100);
+  vertical-align: middle;
+}
+.grades-table tr:last-child td { border-bottom: none; }
+.grade-status {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 10px;
+}
+.grade-pending { background: var(--gray-100); color: var(--gray-400); }
+.grade-submitted { background: var(--blue-light); color: var(--blue); }
+.grade-graded { background: var(--accent-light); color: var(--accent-mid); }
+.total-row td { font-weight: 700; color: var(--primary); background: var(--accent-light); }
+
+@media (max-width: 640px) {
+  .hero-title { font-size: 26px; }
+  .welcome-grid { grid-template-columns: 1fr; }
+  .hero-stats { gap: 1rem; }
+  .topbar-nav { display: none; }
+  .progress-steps { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<nav class="topbar">
+  <div class="logo" onclick="showPage('home')">
+    <div class="logo-icon">DEI</div>
+    <span class="logo-text">LearnDEI</span>
+  </div>
+  <div class="topbar-nav">
+    <button onclick="showPage('home')" id="nav-home" class="active">Home</button>
+    <button onclick="showPage('module')" id="nav-module">Module 1</button>
+    <button onclick="showPage('assignment')" id="nav-assignment">Assignment</button>
+    <button onclick="showPage('quiz')" id="nav-quiz">Quiz</button>
+    <button onclick="showPage('grades')" id="nav-grades">Grades</button>
+  </div>
+  <div class="topbar-spacer"></div>
+  <div class="user-chip">
+    <div class="user-avatar">TW</div>
+    <span class="user-name">Tyler Watts</span>
+  </div>
+</nav>
+
+<!-- PROGRESS BAR -->
+<div class="progress-bar-wrap">
+  <span class="progress-label">Module 1 Progress</span>
+  <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-fill" style="width:0%"></div></div>
+  <span class="progress-pct" id="progress-pct">0%</span>
+  <div class="progress-steps">
+    <div class="step-dot"><div class="dot active" id="dot-overview"></div> Overview</div>
+    <div class="step-dot"><div class="dot" id="dot-readings"></div> Readings</div>
+    <div class="step-dot"><div class="dot" id="dot-assign"></div> Assignment</div>
+    <div class="step-dot"><div class="dot" id="dot-quiz"></div> Quiz</div>
+  </div>
+</div>
+
+<!-- ===== HOME PAGE ===== -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-tag">📚 Active Course · Section 1</div>
+      <h1 class="hero-title">Introduction to Diversity, Equity, and Inclusion in the Modern Workplace</h1>
+      <p class="hero-sub">Build the knowledge and skills to recognize bias, promote equity, and foster inclusive organizations.</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="hero-stat-num">1</div><div class="hero-stat-label">Module</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">13</div><div class="hero-stat-label">Total Points</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">4</div><div class="hero-stat-label">Activities</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">3–4h</div><div class="hero-stat-label">Est. Time</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="welcome-section">
+    <div class="announce-card">
+      <div class="announce-icon">📢</div>
+      <div>
+        <div class="announce-title">Welcome Announcement</div>
+        <div class="announce-text">Welcome to Introduction to Diversity, Equity, and Inclusion in the Modern Workplace. All course materials, assignments, and quizzes are organized by module. Start by reviewing the Module 1 page, then complete the readings and video before participating in the discussion or submitting assignments.</div>
+      </div>
+    </div>
+
+    <div class="welcome-grid">
+      <div class="info-card">
+        <div class="info-card-title">Course Info</div>
+        <div class="info-row"><span class="info-label">Instructor</span><span class="info-value">Anthony Cooper</span></div>
+        <div class="info-row"><span class="info-label">Section</span><span class="info-value">1</span></div>
+        <div class="info-row"><span class="info-label">Status</span><span class="info-value" style="color:var(--accent);">● Active</span></div>
+        <div class="info-row"><span class="info-label">Total Points</span><span class="info-value">13 pts</span></div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-title">Your Progress</div>
+        <div class="info-row"><span class="info-label">Module 1 Overview</span><span class="info-value" style="color:var(--gold);">In Progress</span></div>
+        <div class="info-row"><span class="info-label">Readings</span><span class="info-value" id="home-reading-status">Not Started</span></div>
+        <div class="info-row"><span class="info-label">Assignment</span><span class="info-value" id="home-assign-status">Not Started</span></div>
+        <div class="info-row"><span class="info-label">Quiz</span><span class="info-value" id="home-quiz-status">Not Started</span></div>
+      </div>
+    </div>
+
+    <div class="module-card" onclick="showPage('module')">
+      <div class="module-card-header">
+        <div class="module-num">1</div>
+        <div class="module-card-title">Module 1: Understanding Unconscious Bias</div>
+        <div class="module-card-badge">4 activities · 13 pts</div>
+      </div>
+      <div class="module-card-body">
+        <div class="module-card-desc">Explore unconscious bias — one of the most pervasive forces shaping workplace culture, decision-making, and professional relationships. Learn to identify, analyze, and address bias in organizational settings.</div>
+        <div class="activity-pills">
+          <span class="pill pill-blue">📖 Readings</span>
+          <span class="pill pill-gray">💬 Discussion</span>
+          <span class="pill pill-green">📝 Assignment · 10 pts</span>
+          <span class="pill pill-gold">❓ Quiz · 3 pts</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODULE PAGE ===== -->
+<div class="page" id="page-module">
+  <div class="module-page">
+    <div class="page-header">
+      <div class="page-header-tag">Module 1</div>
+      <h1 class="page-header-title">Understanding Unconscious Bias</h1>
+      <div class="page-header-meta">Estimated time: 3–4 hours · Total points: 13</div>
+    </div>
+
+    <!-- Overview -->
+    <div class="content-card">
+      <div class="content-card-header">
+        <div class="content-card-icon icon-bg-green">📋</div>
+        <div class="content-card-title">Module Overview</div>
+        <div class="content-card-meta">Start here</div>
+      </div>
+      <div class="content-card-body">
+        <p class="content-text">Welcome to Module 1. In this module, we begin our exploration of unconscious bias — one of the most pervasive and often overlooked forces that shape workplace culture, decision-making, and professional relationships.</p>
+        <p class="content-text">Unconscious bias refers to attitudes and stereotypes that influence our understanding, actions, and decisions without our conscious awareness. These biases develop through our backgrounds, cultural environments, and personal experiences.</p>
+        <div style="background:var(--blue-light);border-radius:var(--radius);padding:1rem;margin-top:0.5rem;">
+          <div style="font-size:12px;font-weight:600;color:var(--blue);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px;">Learning Outcomes</div>
+          <ul class="outcomes-list">
+            <li>Define unconscious bias and recognize how it manifests in workplace settings, including hiring, performance evaluation, and team dynamics.</li>
+            <li>Examine real-world workplace scenarios through an equity-centered lens to identify patterns of bias and their impact on individuals and organizations.</li>
+            <li>Reflect on both personal and systemic forms of bias, articulating connections between individual attitudes and broader institutional practices.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Activities -->
+    <div class="content-card">
+      <div class="content-card-header">
+        <div class="content-card-icon icon-bg-green">📚</div>
+        <div class="content-card-title">Module Activities</div>
+      </div>
+      <div class="activity-row" onclick="showPage('module'); scrollToReadings();">
+        <div class="activity-row-icon icon-bg-blue">📖</div>
+        <div class="activity-row-content">
+          <div class="activity-row-type">Course Material</div>
+          <div class="activity-row-title">Week 1 Required Readings and Video</div>
+          <div class="activity-row-desc">Kahneman · Banaji & Greenwald · SHRM · Vernā Myers TED Talk · 60–90 min</div>
+        </div>
+        <div class="activity-row-right">
+          <span class="pts-badge pts-gray">Ungraded</span>
+          <span class="status-badge" id="status-readings">Not started</span>
+        </div>
+      </div>
+      <div class="activity-row">
+        <div class="activity-row-icon icon-bg-purple">💬</div>
+        <div class="activity-row-content">
+          <div class="activity-row-type">Discussion</div>
+          <div class="activity-row-title">Recognizing Bias in the Workplace</div>
+          <div class="activity-row-desc">Peer interaction · 150–250 words · Ungraded</div>
+        </div>
+        <div class="activity-row-right">
+          <span class="pts-badge pts-gray">Ungraded</span>
+          <span class="status-badge">Not started</span>
+        </div>
+      </div>
+      <div class="activity-row" onclick="showPage('assignment')">
+        <div class="activity-row-icon icon-bg-green">📝</div>
+        <div class="activity-row-content">
+          <div class="activity-row-type">Written Assignment</div>
+          <div class="activity-row-title">Case Study: The Promotion Decision (Marcus and Priya)</div>
+          <div class="activity-row-desc">250–400 words · 3 questions · Due: open</div>
+        </div>
+        <div class="activity-row-right">
+          <span class="pts-badge pts-green">10 pts</span>
+          <span class="status-badge" id="status-assign">Not submitted</span>
+        </div>
+      </div>
+      <div class="activity-row" onclick="showPage('quiz')">
+        <div class="activity-row-icon icon-bg-gold">❓</div>
+        <div class="activity-row-content">
+          <div class="activity-row-type">Quiz</div>
+          <div class="activity-row-title">Understanding Unconscious Bias</div>
+          <div class="activity-row-desc">3 multiple choice questions · 1 attempt</div>
+        </div>
+        <div class="activity-row-right">
+          <span class="pts-badge pts-gold">3 pts</span>
+          <span class="status-badge" id="status-quiz">Not attempted</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Readings -->
+    <div class="content-card" id="readings-section">
+      <div class="content-card-header">
+        <div class="content-card-icon icon-bg-blue">📖</div>
+        <div class="content-card-title">Week 1 Required Readings and Video</div>
+        <div class="content-card-meta">Est. 60–90 min</div>
+      </div>
+      <div class="content-card-body">
+        <div class="reading-item">
+          <div class="reading-type icon-bg-blue">📘</div>
+          <div class="reading-body">
+            <div class="reading-title">Thinking, Fast and Slow — Chapters 11–14</div>
+            <div class="reading-author">Daniel Kahneman, 2011 · Farrar, Straus and Giroux</div>
+            <div class="reading-links">
+              <a class="reading-link" href="https://books.google.com/books/about/Thinking_Fast_and_Slow.html?id=AV9x8XakdV0C" target="_blank">Google Books →</a>
+              <a class="reading-link" href="https://archive.org/details/thinkingfastslow0000kahn" target="_blank">Archive.org →</a>
+            </div>
+          </div>
+        </div>
+        <div class="reading-item">
+          <div class="reading-type icon-bg-blue">📗</div>
+          <div class="reading-body">
+            <div class="reading-title">Blindspot: Hidden Biases of Good People — Chapter 1</div>
+            <div class="reading-author">Mahzarin R. Banaji & Anthony G. Greenwald, 2013 · Delacorte Press</div>
+            <div class="reading-links">
+              <a class="reading-link" href="https://books.google.com/books/about/Blindspot.html?id=_7NU-HXdGF4C" target="_blank">Google Books →</a>
+              <a class="reading-link" href="https://archive.org/details/blindspothiddenb0000bana_w9v5" target="_blank">Archive.org →</a>
+            </div>
+          </div>
+        </div>
+        <div class="reading-item">
+          <div class="reading-type icon-bg-green">🔗</div>
+          <div class="reading-body">
+            <div class="reading-title">Recognizing and Mitigating Unconscious Bias in the Workplace</div>
+            <div class="reading-author">Society for Human Resource Management (SHRM)</div>
+            <div class="reading-links">
+              <a class="reading-link" href="https://www.shrm.org/topics-tools/news/inclusion-diversity/recognize-mitigate-unconscious-bias-workplace" target="_blank">Read article →</a>
+            </div>
+          </div>
+        </div>
+        <div class="reading-item">
+          <div class="reading-type icon-bg-gold">▶️</div>
+          <div class="reading-body">
+            <div class="reading-title">How to overcome our biases? Walk boldly toward them</div>
+            <div class="reading-author">Vernā Myers · TED Talk, 2014 · 18 minutes</div>
+            <div class="reading-links">
+              <a class="reading-link" href="https://www.youtube.com/watch?v=uYyvbgINZkQ" target="_blank">Watch on YouTube →</a>
+            </div>
+          </div>
+        </div>
+        <div class="reading-item">
+          <div class="reading-type" style="background:var(--gray-100);">⬜</div>
+          <div class="reading-body">
+            <div class="reading-title">Project Implicit — Implicit Association Test (IAT) <span class="optional-tag">Optional</span></div>
+            <div class="reading-author">Harvard University · Free, anonymous · 10–15 min</div>
+            <div class="reading-links">
+              <a class="reading-link" href="https://implicit.harvard.edu/implicit/takeatest.html" target="_blank">Take the test →</a>
+            </div>
+          </div>
+        </div>
+        <button class="btn-submit" style="margin-top:1rem;" onclick="markReadings()">✓ Mark Readings Complete</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ASSIGNMENT PAGE ===== -->
+<div class="page" id="page-assignment">
+  <div class="assign-page">
+    <div class="assign-hero">
+      <div class="assign-hero-inner">
+        <div>
+          <h1 class="assign-hero-title">Case Study: The Promotion Decision</h1>
+          <div class="assign-hero-meta">Written Assignment · Module 1 · 250–400 words total</div>
+        </div>
+        <div class="assign-pts">
+          <div class="assign-pts-num">10</div>
+          <div class="assign-pts-label">points</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-header">
+        <div class="content-card-icon icon-bg-blue">📄</div>
+        <div class="content-card-title">Scenario</div>
+      </div>
+      <div class="content-card-body">
+        <div class="scenario-block">
+          <p style="margin-bottom:1rem;">Marcus and Priya are both senior analysts at a mid-size marketing firm. They have worked on the same team for three years and have nearly identical performance records. Both applied for a newly created manager position.</p>
+          <p style="margin-bottom:1rem;">During the selection meeting, the hiring panel spent considerable time discussing Marcus. Several panel members commented that he was easy to talk to, that he reminded them of managers who had succeeded in the past, and that they felt he would be a natural fit for the culture. When Priya came up, the conversation was shorter. One panelist noted that she was highly competent but wondered aloud whether she might struggle with the visibility demands of the role given that she tends to keep to herself. Another agreed and added that Marcus just seemed more ready, though neither could point to a specific performance difference to support that view.</p>
+          <p>Marcus was offered the position. Priya was told she was a strong candidate and encouraged to apply again in the future.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-header">
+        <div class="content-card-icon icon-bg-green">❓</div>
+        <div class="content-card-title">Questions — Respond to all three</div>
+      </div>
+      <div class="content-card-body">
+        <div class="question-item">
+          <div class="q-num">1</div>
+          <div class="q-text">Identify at least two types of unconscious bias present in this scenario. Use specific terms from this week's readings and explain how each appears in the panel's decision-making process.</div>
+        </div>
+        <div class="question-item">
+          <div class="q-num">2</div>
+          <div class="q-text">What is the potential impact of this decision on Priya, on Marcus, and on the organization as a whole? Consider both immediate and longer-term effects.</div>
+        </div>
+        <div class="question-item">
+          <div class="q-num">3</div>
+          <div class="q-text">If you were advising this organization, what is one concrete structural change they could make to reduce the influence of unconscious bias in future promotion decisions? Ground your recommendation in the course materials.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-header">
+        <div class="content-card-icon icon-bg-gold">📊</div>
+        <div class="content-card-title">Grading Rubric</div>
+      </div>
+      <div class="content-card-body">
+        <table class="rubric-table">
+          <thead><tr><th>Criterion</th><th style="text-align:right;">Points</th></tr></thead>
+          <tbody>
+            <tr><td>Identifies at least two bias types using course terminology</td><td class="rubric-pts">4</td></tr>
+            <tr><td>Analyzes impact on Priya, Marcus, and the organization</td><td class="rubric-pts">3</td></tr>
+            <tr><td>Proposes a specific structural recommendation grounded in course materials</td><td class="rubric-pts">2</td></tr>
+            <tr><td>Writing is clear and meets the word requirement</td><td class="rubric-pts">1</td></tr>
+            <tr><td><strong>Total</strong></td><td class="rubric-pts"><strong>10</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="submit-area">
+      <div class="submit-label">Your Response</div>
+      <textarea id="assign-textarea" placeholder="Type your response here (250–400 words)..." oninput="updateWordCount()"></textarea>
+      <div class="word-count">Word count: <span id="word-count">0</span> / 400 (minimum 250)</div>
+      <button class="btn-submit" onclick="submitAssignment()">Submit Assignment →</button>
+      <div class="submit-success" id="assign-success">✅ Assignment submitted successfully! Your instructor will review and provide feedback.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== QUIZ PAGE ===== -->
+<div class="page" id="page-quiz">
+  <div class="quiz-page">
+    <div class="quiz-hero">
+      <div>
+        <h1 class="quiz-hero-title">Understanding Unconscious Bias</h1>
+        <div class="quiz-hero-meta">3 questions · Complete after all readings</div>
+      </div>
+      <div>
+        <div class="quiz-pts-num">3</div>
+        <div class="quiz-pts-label">points</div>
+      </div>
+    </div>
+
+    <!-- Q1 -->
+    <div class="question-card">
+      <div class="question-card-header">
+        <span class="q-label">Question 1 of 3</span>
+        <span class="q-pts">1 point</span>
+      </div>
+      <div class="question-card-body">
+        <div class="q-question">Unconscious bias is best described as:</div>
+        <label class="option-label"><input type="radio" name="q1" value="a"> Deliberate discrimination based on protected characteristics</label>
+        <label class="option-label"><input type="radio" name="q1" value="b"> Attitudes and stereotypes that affect decisions without conscious awareness</label>
+        <label class="option-label"><input type="radio" name="q1" value="c"> A legal term for workplace harassment</label>
+        <label class="option-label"><input type="radio" name="q1" value="d"> Conscious preference for one group over another</label>
+        <div class="feedback feedback-correct" id="q1-correct">✅ Correct! Unconscious bias operates below conscious awareness and automatically shapes our judgments and decisions.</div>
+        <div class="feedback feedback-incorrect" id="q1-incorrect">❌ Not quite. Unconscious bias refers to attitudes and stereotypes that influence decisions <em>without</em> conscious awareness — not deliberate acts.</div>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="question-card">
+      <div class="question-card-header">
+        <span class="q-label">Question 2 of 3</span>
+        <span class="q-pts">1 point</span>
+      </div>
+      <div class="question-card-body">
+        <div class="q-question">Affinity bias in a hiring context refers to:</div>
+        <label class="option-label"><input type="radio" name="q2" value="a"> Favoring candidates with the most relevant experience</label>
+        <label class="option-label"><input type="radio" name="q2" value="b"> Favoring candidates who are similar to ourselves in background, interests, or appearance</label>
+        <label class="option-label"><input type="radio" name="q2" value="c"> Selecting candidates based purely on standardized test scores</label>
+        <label class="option-label"><input type="radio" name="q2" value="d"> Preferring internal candidates over external applicants</label>
+        <div class="feedback feedback-correct" id="q2-correct">✅ Correct! Affinity bias causes us to gravitate toward people who remind us of ourselves, which can disadvantage qualified candidates from different backgrounds.</div>
+        <div class="feedback feedback-incorrect" id="q2-incorrect">❌ Not quite. Affinity bias is the tendency to favor people who are similar to ourselves in background, interests, or appearance — not experience or scores.</div>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="question-card">
+      <div class="question-card-header">
+        <span class="q-label">Question 3 of 3</span>
+        <span class="q-pts">1 point</span>
+      </div>
+      <div class="question-card-body">
+        <div class="q-question">Which of the following is a structural approach to reducing unconscious bias in promotion decisions?</div>
+        <label class="option-label"><input type="radio" name="q3" value="a"> Relying on panel members' gut feelings about cultural fit</label>
+        <label class="option-label"><input type="radio" name="q3" value="b"> Using standardized, criteria-based scorecards evaluated before panel discussion</label>
+        <label class="option-label"><input type="radio" name="q3" value="c"> Limiting the candidate pool to internal referrals only</label>
+        <label class="option-label"><input type="radio" name="q3" value="d"> Asking candidates informal questions to assess personality</label>
+        <div class="feedback feedback-correct" id="q3-correct">✅ Correct! Standardized criteria applied before group discussion reduces the influence of social bias and groupthink on promotion decisions.</div>
+        <div class="feedback feedback-incorrect" id="q3-incorrect">❌ Not quite. Standardized, criteria-based scorecards evaluated before panel discussion is the structural approach that most effectively reduces unconscious bias.</div>
+      </div>
+    </div>
+
+    <div class="quiz-actions">
+      <span style="font-size:13px;color:var(--gray-400);">Answer all questions before submitting.</span>
+      <button class="btn-quiz-submit" onclick="submitQuiz()">Submit Quiz →</button>
+    </div>
+
+    <div class="score-card" id="score-card">
+      <div class="score-big" id="score-display">0/3</div>
+      <div class="score-label">Quiz Score</div>
+      <div class="score-msg" id="score-msg"></div>
+      <button class="btn-retake" onclick="retakeQuiz()">Retake Quiz</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== GRADES PAGE ===== -->
+<div class="page" id="page-grades">
+  <div class="grades-page">
+    <div class="page-header">
+      <div class="page-header-tag">Gradebook</div>
+      <h1 class="page-header-title">My Grades</h1>
+      <div class="page-header-meta">Module 1 · Student: Tyler Watts</div>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-header">
+        <div class="content-card-icon icon-bg-green">📊</div>
+        <div class="content-card-title">Module 1: Understanding Unconscious Bias</div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="grades-table">
+          <thead>
+            <tr>
+              <th>Activity</th>
+              <th>Type</th>
+              <th>Max Points</th>
+              <th>Your Score</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Week 1 Readings and Video</td>
+              <td>Material</td>
+              <td>—</td>
+              <td>—</td>
+              <td><span class="grade-status grade-pending" id="grade-readings">Not started</span></td>
+            </tr>
+            <tr>
+              <td>Discussion: Recognizing Bias</td>
+              <td>Discussion</td>
+              <td>—</td>
+              <td>—</td>
+              <td><span class="grade-status grade-pending">Not started</span></td>
+            </tr>
+            <tr>
+              <td>Case Study: The Promotion Decision</td>
+              <td>Assignment</td>
+              <td>10</td>
+              <td id="grade-assign-score">—</td>
+              <td><span class="grade-status grade-pending" id="grade-assign">Not submitted</span></td>
+            </tr>
+            <tr>
+              <td>Quiz: Understanding Unconscious Bias</td>
+              <td>Quiz</td>
+              <td>3</td>
+              <td id="grade-quiz-score">—</td>
+              <td><span class="grade-status grade-pending" id="grade-quiz">Not attempted</span></td>
+            </tr>
+            <tr class="total-row">
+              <td colspan="2">Total</td>
+              <td>13</td>
+              <td id="grade-total">—</td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== STATE =====
+var state = {
+  readingsDone: false,
+  assignSubmitted: false,
+  quizScore: null,
+  quizDone: false
+};
+
+// ===== NAVIGATION =====
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.topbar-nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.getElementById('nav-' + page).classList.add('active');
+  window.scrollTo(0, 0);
+  updateProgress();
+}
+
+function scrollToReadings() {
+  setTimeout(() => {
+    var el = document.getElementById('readings-section');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+
+// ===== PROGRESS =====
+function updateProgress() {
+  var steps = 0;
+  if (state.readingsDone) steps++;
+  if (state.assignSubmitted) steps++;
+  if (state.quizDone) steps++;
+  var pct = Math.round((steps / 3) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-pct').textContent = pct + '%';
+
+  // dots
+  document.getElementById('dot-readings').className = 'dot' + (state.readingsDone ? ' done' : ' active');
+  document.getElementById('dot-assign').className = 'dot' + (state.assignSubmitted ? ' done' : state.readingsDone ? ' active' : '');
+  document.getElementById('dot-quiz').className = 'dot' + (state.quizDone ? ' done' : state.assignSubmitted ? ' active' : '');
+
+  // home status
+  document.getElementById('home-reading-status').textContent = state.readingsDone ? '✓ Complete' : 'Not Started';
+  document.getElementById('home-reading-status').style.color = state.readingsDone ? 'var(--accent-mid)' : '';
+  document.getElementById('home-assign-status').textContent = state.assignSubmitted ? '✓ Submitted' : 'Not Started';
+  document.getElementById('home-assign-status').style.color = state.assignSubmitted ? 'var(--accent-mid)' : '';
+  document.getElementById('home-quiz-status').textContent = state.quizDone ? '✓ Score: ' + state.quizScore + '/3' : 'Not Started';
+  document.getElementById('home-quiz-status').style.color = state.quizDone ? 'var(--accent-mid)' : '';
+
+  // module statuses
+  document.getElementById('status-readings').textContent = state.readingsDone ? '✓ Complete' : 'Not started';
+  document.getElementById('status-readings').className = 'status-badge' + (state.readingsDone ? ' status-done' : '');
+  document.getElementById('status-assign').textContent = state.assignSubmitted ? '✓ Submitted' : 'Not submitted';
+  document.getElementById('status-assign').className = 'status-badge' + (state.assignSubmitted ? ' status-done' : '');
+  document.getElementById('status-quiz').textContent = state.quizDone ? '✓ Score: ' + state.quizScore + '/3' : 'Not attempted';
+  document.getElementById('status-quiz').className = 'status-badge' + (state.quizDone ? ' status-done' : '');
+
+  // grades
+  document.getElementById('grade-readings').textContent = state.readingsDone ? 'Complete' : 'Not started';
+  document.getElementById('grade-readings').className = 'grade-status ' + (state.readingsDone ? 'grade-graded' : 'grade-pending');
+  document.getElementById('grade-assign').textContent = state.assignSubmitted ? 'Submitted' : 'Not submitted';
+  document.getElementById('grade-assign').className = 'grade-status ' + (state.assignSubmitted ? 'grade-submitted' : 'grade-pending');
+  document.getElementById('grade-quiz').textContent = state.quizDone ? 'Scored: ' + state.quizScore + '/3' : 'Not attempted';
+  document.getElementById('grade-quiz').className = 'grade-status ' + (state.quizDone ? 'grade-graded' : 'grade-pending');
+  document.getElementById('grade-quiz-score').textContent = state.quizDone ? state.quizScore : '—';
+  document.getElementById('grade-assign-score').textContent = state.assignSubmitted ? 'Pending review' : '—';
+
+  var total = (state.quizDone ? state.quizScore : 0);
+  document.getElementById('grade-total').textContent = state.quizDone || state.assignSubmitted ? total + ' / 13' : '—';
+}
+
+// ===== READINGS =====
+function markReadings() {
+  state.readingsDone = true;
+  updateProgress();
+  var btn = event.target;
+  btn.textContent = '✓ Readings Marked Complete';
+  btn.style.background = 'var(--accent-mid)';
+  btn.disabled = true;
+}
+
+// ===== ASSIGNMENT =====
+function updateWordCount() {
+  var text = document.getElementById('assign-textarea').value.trim();
+  var words = text === '' ? 0 : text.split(/\s+/).length;
+  document.getElementById('word-count').textContent = words;
+}
+
+function submitAssignment() {
+  var text = document.getElementById('assign-textarea').value.trim();
+  var words = text === '' ? 0 : text.split(/\s+/).length;
+  if (words < 50) {
+    alert('Please write your response before submitting (minimum 250 words recommended).');
+    return;
+  }
+  state.assignSubmitted = true;
+  document.getElementById('assign-success').style.display = 'block';
+  document.querySelector('.btn-submit').disabled = true;
+  document.querySelector('.btn-submit').textContent = '✓ Submitted';
+  document.getElementById('assign-textarea').disabled = true;
+  updateProgress();
+}
+
+// ===== QUIZ =====
+var correctAnswers = { q1: 'b', q2: 'b', q3: 'b' };
+
+function submitQuiz() {
+  var score = 0;
+  var allAnswered = true;
+
+  for (var q in correctAnswers) {
+    var selected = document.querySelector('input[name="' + q + '"]:checked');
+    if (!selected) { allAnswered = false; continue; }
+
+    var labels = document.querySelectorAll('input[name="' + q + '"]');
+    labels.forEach(function(inp) {
+      inp.parentElement.classList.remove('correct', 'incorrect');
+      inp.disabled = true;
+    });
+
+    if (selected.value === correctAnswers[q]) {
+      score++;
+      selected.parentElement.classList.add('correct');
+      document.getElementById(q + '-correct').classList.add('show');
+    } else {
+      selected.parentElement.classList.add('incorrect');
+      document.getElementById(q + '-incorrect').classList.add('show');
+      // show correct
+      labels.forEach(function(inp) {
+        if (inp.value === correctAnswers[q]) inp.parentElement.classList.add('correct');
+      });
+    }
+  }
+
+  if (!allAnswered) {
+    alert('Please answer all questions before submitting.');
+    return;
+  }
+
+  state.quizScore = score;
+  state.quizDone = true;
+
+  var msgs = [
+    'Keep reviewing the readings and try again!',
+    'Good effort — review the feedback above and try again.',
+    'Almost perfect — review question 3.',
+    '🎉 Perfect score! Excellent work.'
+  ];
+
+  document.getElementById('score-display').textContent = score + '/3';
+  document.getElementById('score-msg').textContent = msgs[score];
+  document.getElementById('score-card').classList.add('show');
+  document.querySelector('.btn-quiz-submit').disabled = true;
+  updateProgress();
+}
+
+function retakeQuiz() {
+  document.querySelectorAll('input[type="radio"]').forEach(function(inp) {
+    inp.checked = false;
+    inp.disabled = false;
+    inp.parentElement.classList.remove('correct', 'incorrect');
+  });
+  document.querySelectorAll('.feedback').forEach(function(f) { f.classList.remove('show'); });
+  document.getElementById('score-card').classList.remove('show');
+  document.querySelector('.btn-quiz-submit').disabled = false;
+  state.quizDone = false;
+  state.quizScore = null;
+  updateProgress();
+}
+
+// Init
+updateProgress();
+</script>
+</body>
+</html>
